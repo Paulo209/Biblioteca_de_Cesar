@@ -1,0 +1,30 @@
+[
+    {
+        "id": "bk_sample_01",
+        "title": "O Jardim das Folhas Silenciosas",
+        "synopsis": "Uma fábula suave sobre um escritor que descobre a calma e a inspiração sob uma figueira antiga.",
+        "genre": "Contos & Crônicas",
+        "author_id": "usr_admin_default",
+        "author_name": "Administrador",
+        "file_name": "book_jardim_das_folhas.txt",
+        "status": "hidden",
+        "featured": false,
+        "views": 13,
+        "created_at": "2026-11-24T12:39:21-03:00",
+        "updated_at": "2026-11-24T12:39:21-03:00"
+    },
+    {
+        "id": "bk_sample_02",
+        "title": "Guia Rápido de Formatação HTML para Autores",
+        "synopsis": "Aprenda a usar tags HTML padrão no seu arquivo .txt para formatar capítulos, citações, listas e destaques.",
+        "genre": "Não-ficção & Ensaios",
+        "author_id": "usr_admin_default",
+        "author_name": "Administrador",
+        "file_name": "book_guia_html_livros.txt",
+        "status": "published",
+        "featured": true,
+        "views": 10,
+        "created_at": "2026-11-25T12:39:21-03:00",
+        "updated_at": "2026-11-25T12:39:21-03:00"
+    }
+]

@@ -1,0 +1,15 @@
+<h1>Guia Rápido de Formatação HTML para Autores</h1>
+<p>Bem-vindo à <strong>Biblioteca de César</strong>! Aqui, cada livro é guardado como um arquivo <code>.txt</code> que aceita tags padrão de HTML para dar vida ao seu texto.</p>
+<hr>
+<h2>Estrutura de Capítulos</h2>
+<p>Use <code>&lt;h1&gt;</code> para o título principal do livro e <code>&lt;h2&gt;</code> ou <code>&lt;h3&gt;</code> para capítulos e seções.</p>
+<h2>Parágrafos e Destaques</h2>
+<p>Envolva sua narrativa em tags <code>&lt;p&gt;...&lt;/p&gt;</code>. Você também pode destacar trechos com <strong>negrito</strong> (<code>&lt;strong&gt;</code>), <em>itálico</em> (<code>&lt;em&gt;</code>) ou <mark>marcação</mark> (<code>&lt;mark&gt;</code>).</p>
+<blockquote>Você pode criar citações e diálogos marcantes usando <code>&lt;blockquote&gt;</code>.</blockquote>
+<h2>Listas e Tabelas</h2>
+<ol>
+  <li>Crie listas numeradas com <code>&lt;ol&gt;</code> e <code>&lt;li&gt;</code>.</li>
+  <li>Crie listas com marcadores usando <code>&lt;ul&gt;</code> e <code>&lt;li&gt;</code>.</li>
+  <li>Adicione divisórias de cena com <code>&lt;hr&gt;</code>.</li>
+</ol>
+<p>Experimente publicar sua própria história clicando em <strong>Publicar Livro</strong> no menu superior!</p>

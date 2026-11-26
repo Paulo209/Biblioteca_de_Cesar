@@ -1,0 +1,22 @@
+[
+    {
+        "id": "usr_admin_default",
+        "username": "Admin",
+        "display_name": "Administrador",
+        "email": "",
+        "password_hash": "$2y$12$CNMezgqlb4qlypGIp.rqUuZGuOWmVxht124icnZx9.x5v5NrtySR2",
+        "role": "admin",
+        "status": "active",
+        "created_at": "2026-11-26T12:39:21-03:00"
+    },
+    {
+        "id": "usr_6dc8bc1a8931",
+        "username": "Paulo",
+        "display_name": "Cowl Cesar",
+        "email": "",
+        "password_hash": "$2y$12$VyqtFAnOlwk1C/UXuFGwzu/2QiFmByXvMTZ9Ipi4xIV4ixix7Vq5m",
+        "role": "author",
+        "status": "active",
+        "created_at": "2026-11-26T12:57:27-03:00"
+    }
+]

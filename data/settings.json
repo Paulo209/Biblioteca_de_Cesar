@@ -1,0 +1,6 @@
+{
+    "site_name": "Biblioteca de César",
+    "site_tagline": "Um refúgio verde para ler e compartilhar livros amadores escritos em texto e HTML.",
+    "require_approval": false,
+    "allow_registration": true
+}

@@ -1,0 +1,15 @@
+<h1>O Jardim das Folhas Silenciosas</h1>
+<p><em>Uma breve fábula sobre calma, palavras e o tempo das coisas que crescem devagar.</em></p>
+<hr>
+<h2>Capítulo I — O Portão de Musgo</h2>
+<p>No alto da colina onde a cidade parecia apenas um murmúrio distante, existia um jardim cercado por pedras antigas. Ninguém sabia ao certo quem havia plantado as primeiras mudas de alecrim e samambaia, mas todos os leitores do bairro conheciam o banco de madeira sob a figueira.</p>
+<blockquote>“Um livro aberto é como uma janela voltada para dentro de um bosque tranquilo.”</blockquote>
+<p>César costumava chegar antes do pôr do sol com um caderno gasto e uma caneta de tinta verde. Ele acreditava que histórias amadoras tinham algo raro: a sinceridade de quem escreve apenas pelo prazer de compartilhar um mundo.</p>
+<h2>Capítulo II — O Caderno Aberto</h2>
+<p>Naquela tarde, ele anotou três regras simples para quem quisesse escrever ali:</p>
+<ul>
+  <li><strong>Escreva com verdade:</strong> mesmo a menor crônica carrega um pedaço de quem a criou.</li>
+  <li><strong>Respeite o ritmo:</strong> deixe os parágrafos respirarem como folhas ao vento.</li>
+  <li><strong>Compartilhe sem medo:</strong> toda grande história começou como um rascunho.</li>
+</ul>
+<p>Quando fechou o caderno, a brisa moveu as copas das árvores, como se o próprio jardim aprovasse o final da página.</p>
