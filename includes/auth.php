@@ -138,20 +138,94 @@ function require_admin(): void
     }
 }
 
+define('LOGIN_MAX_ATTEMPTS', 3);
+define('LOGIN_LOCKOUT_SECONDS', 3600);
+
 /**
- * Realiza login de usuário e retorna ['ok' => bool, 'error' => string].
+ * Gera a chave única de controle de tentativas para o par IP + usuário.
+ */
+function login_attempt_key(string $username): string
+{
+    $ip = (string) ($_SERVER['REMOTE_ADDR'] ?? '0.0.0.0');
+    $normalizedUser = safe_strtolower(trim($username));
+    return hash('sha256', $ip . '|' . $normalizedUser);
+}
+
+/**
+ * Remove registros antigos ou bloqueios já expirados.
+ *
+ * @param array<string, array<string, int>> $records
+ * @return array<string, array<string, int>>
+ */
+function prune_expired_login_attempts(array $records, int $now): array
+{
+    foreach ($records as $key => $entry) {
+        $lockedUntil = (int) ($entry['locked_until'] ?? 0);
+        $lastAttempt = (int) ($entry['last_attempt'] ?? 0);
+        if (($lockedUntil > 0 && $lockedUntil <= $now) || ($lockedUntil === 0 && ($now - $lastAttempt) > LOGIN_LOCKOUT_SECONDS)) {
+            unset($records[$key]);
+        }
+    }
+    return $records;
+}
+
+/**
+ * Realiza login de usuário com bloqueio de 1 hora após 3 tentativas falhas.
  *
  * @return array{ok: bool, error?: string}
  */
 function attempt_login(string $username, string $password): array
 {
+    $now = time();
+    $key = login_attempt_key($username);
+    $records = prune_expired_login_attempts(read_json_file('login_attempts.json', []), $now);
+    $entry = $records[$key] ?? ['attempts' => 0, 'locked_until' => 0, 'last_attempt' => 0];
+
+    $lockedUntil = (int) ($entry['locked_until'] ?? 0);
+    if ($lockedUntil > $now) {
+        $remainingMinutes = (int) ceil(($lockedUntil - $now) / 60);
+        return [
+            'ok' => false,
+            'error' => "Muitas tentativas inválidas. Login bloqueado. Tente novamente em {$remainingMinutes} minuto(s).",
+        ];
+    }
+
     $user = find_user_by_username($username);
     if ($user === null || !password_verify($password, (string) ($user['password_hash'] ?? ''))) {
-        return ['ok' => false, 'error' => 'Usuário ou senha inválidos.'];
+        $attempts = (int) ($entry['attempts'] ?? 0) + 1;
+        if ($attempts >= LOGIN_MAX_ATTEMPTS) {
+            $records[$key] = [
+                'attempts' => $attempts,
+                'locked_until' => $now + LOGIN_LOCKOUT_SECONDS,
+                'last_attempt' => $now,
+            ];
+            write_json_file('login_attempts.json', $records);
+            return [
+                'ok' => false,
+                'error' => 'Você atingiu o limite de 3 tentativas inválidas. Tente novamente em 1 hora.',
+            ];
+        }
+
+        $records[$key] = [
+            'attempts' => $attempts,
+            'locked_until' => 0,
+            'last_attempt' => $now,
+        ];
+        write_json_file('login_attempts.json', $records);
+        $remaining = LOGIN_MAX_ATTEMPTS - $attempts;
+        return [
+            'ok' => false,
+            'error' => "Usuário ou senha inválidos. Restam {$remaining} tentativa(s) antes do bloqueio de 1 hora.",
+        ];
     }
 
     if (($user['status'] ?? 'active') !== 'active') {
         return ['ok' => false, 'error' => 'Esta conta está suspensa pelo administrador.'];
+    }
+
+    if (isset($records[$key])) {
+        unset($records[$key]);
+        write_json_file('login_attempts.json', $records);
     }
 
     session_regenerate_id(true);
